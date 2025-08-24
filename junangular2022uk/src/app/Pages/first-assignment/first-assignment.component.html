@@ -1,0 +1,69 @@
+<table border="1">
+    <tr>
+        <th>FULLNAME</th>
+        <td>{{showFullName()}}</td>
+    </tr>
+    <tr>
+        <th>FIRSTNAME</th>
+        <td [innerHTML]="FirstName"></td>
+    </tr>
+    <tr>
+        <th>LASTNAME</th>
+        <td>{{LastName}}</td>
+    </tr>
+    <tr>
+        <th>AGE</th>
+        <td>{{age}}</td>
+    </tr>
+    <tr>
+        <th>iS ADMIN ? </th>
+        <td>{{isAdmin?'YES':'NO'}}</td>
+    </tr>
+    <tr>
+        <th>SALARY </th>
+        <td>{{salary}}</td>
+    </tr>
+    <tr>
+        <th>
+            Picture
+        </th>
+        <td>
+            <img [src]="imagePath" alt="">
+        </td>
+    </tr>
+    <tr>
+        <th>XSS attack</th>
+        <td>{{description}}</td>
+    </tr>
+    <tr>
+        <th>XSS attack</th>
+        <td [innerHTML]="description"></td>
+    </tr>
+   
+  </table>
+  
+  <button disabled="{{isDisabled}}">
+    Login
+  
+  </button>
+  
+  <button [disabled] = "isDisabled">
+    Register
+  </button>
+  
+  <button (click)="sayHI('peter')">
+    Say Hi
+  </button>
+  
+  <br>
+  <input
+     type="checkbox"
+     [checked] ="policyAccepted"
+     (change)="policyAccepted = $any($event.target).checked"
+  />Accept Policy
+  
+  <button [disabled]="!policyAccepted">
+      Register
+  </button>
+  
+  

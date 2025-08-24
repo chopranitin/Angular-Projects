@@ -1,0 +1,103 @@
+<div class="container mt-4">
+    <form [formGroup]="loginForm">    
+ 
+    <div class="row mt-4">
+        <div class="col-md-12">
+                <h4>Model Driven Form</h4>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-12">
+                <label for="">Username</label>
+                <input class="form-control" formControlName="username"  type="text"  autocomplete="off">
+                <!-- Validation -->
+                <div *ngIf="loginForm.controls?.['username']?.errors && loginForm.controls?.['username']?.dirty">
+                    <span class="text-danger" *ngIf="loginForm.controls?.['username']?.errors?.['required']">
+                        username is required
+                    </span>
+                    <span class="text-danger" *ngIf="loginForm.controls?.['username']?.errors?.['minlength']">
+                        minimum 4 characters
+                </span>
+                <span class="text-danger" *ngIf="loginForm.controls?.['username']?.errors?.['nameNotAllowed']">
+                    {{loginForm.controls?.['username']?.value}} is not allowed
+                </span>
+
+                </div>
+
+         </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-12">
+                <label for="">Email</label>
+                <input class="form-control" formControlName="email"  type="text"  autocomplete="off">
+                <!-- Validation -->
+                <div *ngIf="loginForm.controls?.['email']?.errors && loginForm.controls?.['email']?.dirty">
+                    <span class="text-danger" *ngIf="loginForm.controls?.['email']?.errors?.['required']">
+                        email is required
+                    </span>                   
+                <span class="text-danger" *ngIf="loginForm.controls?.['email']?.errors?.['emailnotallowed']">
+                    {{loginForm.controls?.['email']?.value}} is not allowed or alreday taken
+                </span>
+
+                </div>
+
+         </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-12">
+                <label for="">Password</label>
+                <input class="form-control" formControlName="password" type="password" >
+                <span class="text-danger" *ngIf="loginForm.controls?.['password']?.dirty && loginForm.controls?.['password']?.errors?.['userandpasswordsame']">
+                    Password and username cant be same
+                </span>
+        </div>
+    </div>
+    <div class="row mt-4" formGroupName="address">
+        <div class="col-md-4">
+              <label for="">City</label>
+              <input type="text" class="form-control" formControlName="city">
+        </div>
+        <div class="col-md-4">
+            <label for="">State</label>
+            <input type="text" class="form-control" formControlName="state">
+        </div>
+        <div class="col-md-4">
+            <label for="">Pincode</label>
+            <input type="text" class="form-control" formControlName="zip">
+        </div>
+    </div>
+    <!-- Dynamic COntrol -->
+    <div class="row" formArrayName="skills">
+        <div class="col-md-12">
+             <label for="">Skills</label>
+              <ng-container *ngFor="let skill of skills.controls; let i =index">
+                    <div class="row">
+                        <div class="col-md-6">
+                             <input type="text"
+                                     class="form-control mt-2"
+                                     formControlName="{{i}}">
+                        </div>
+                        <div class="col-md-6">
+                             <button *ngIf="i>=1" (click)="onRemoveSkill(i)" class="btn btn-danger mt-2 btn-sm">Remove</button>
+                        </div>
+                    </div>
+              </ng-container>
+ 
+              <button (click)="onAddSkill()" class="btn btn-success btn-sm mt-2">+Add Skills</button>
+ 
+        </div>
+    </div>
+
+
+ 
+ 
+ 
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <button [disabled]="!loginForm.valid" (click)="loginProcess()" class="btn btn-sm btn-primary">Login</button>
+            <button  (click)="reset()"class="btn btn-sm btn-inf">Reset</button>
+        </div>
+    </div>
+  </form>
+</div>
+

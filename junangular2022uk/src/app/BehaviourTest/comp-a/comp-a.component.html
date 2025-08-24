@@ -1,0 +1,9 @@
+<h5>Component A</h5>
+ 
+Username : <strong>{{userName}}</strong>
+<br>
+<br>
+<input type="text" placeholder="enter name" #fname>
+<button class="btn btn-sm btn-success" (click)="updateName(fname.value)">Update</button>
+<app-comp-b></app-comp-b>
+

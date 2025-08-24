@@ -1,0 +1,33 @@
+<div class="row">
+    <form [formGroup]="postForm" >
+        <div class="row">
+            <div class="col-md-12">
+                <!-- <h2 class="text-center text-danger">Add New Post</h2> -->
+            </div>
+        </div>
+         
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <label for="">Title</label><br>
+                <input type="text" name="title" formControlName="title" class="form-control" autocomplete="off" >
+             
+            </div>
+        </div>
+   
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <label for="">Body </label><br>
+                 <textarea name="body" id="" cols="90" rows="10" class="form-control" formControlName="body"></textarea>        
+            </div>
+        </div>
+   
+       
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <button class="btn btn-success" *ngIf="parametervalue=='createpost'" (click)="sendDataToApi()">Save</button>&nbsp;&nbsp;
+                <button class="btn btn-success" *ngIf="parametervalue!='createpost'" (click)="updateRecord()">Update</button>&nbsp;&nbsp;
+ 
+            </div>
+        </div>
+    </form>
+</div>

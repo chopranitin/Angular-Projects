@@ -1,0 +1,32 @@
+  <!-- Two way Binding -->
+<p>
+    
+    <input
+         type="text"
+         [(ngModel)] = "username" (ngModelChange)="converttoemail()"
+         
+         />
+ 
+</p>
+ 
+<p>
+    <input
+         type="text"
+         [(ngModel)] = "email"
+         (ngModelChange)="convertoname()"
+         />
+    class Properties Username = {{username}}
+</p>
+
+<br />
+<br />
+
+<button (click)="togglePolicy()">Show Policy</button> -->
+ 
+<!-- <p [ngClass]="{'policy-hidden':!policyShown}">
+    ANGULAR TRAINING
+</p> -->
+ 
+<p [ngClass]="AddCssClass()">
+    ANGULAR TRAINING
+</p>

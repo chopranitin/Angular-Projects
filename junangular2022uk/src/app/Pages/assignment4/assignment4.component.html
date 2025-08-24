@@ -1,0 +1,24 @@
+<p>Assignmet 4</p>
+<table border=1>
+  <thead>
+    <tr>
+      <th>Course</th>
+      <th>Likes</th>
+      <th>Dislikes</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let c of courses">        
+       <td [innerHTML]="c.course"></td>
+       <td [innerHTML]="c.likes"></td>
+       <td [innerHTML]="c.dislikes"></td>
+       <td>
+         <Button (click)="likedislike(c, true)">Like</Button>
+         <Button (click)="likedislike(c, false)">Dislike</Button>
+       </td>
+    </tr>
+</tbody>
+  
+
+</table>

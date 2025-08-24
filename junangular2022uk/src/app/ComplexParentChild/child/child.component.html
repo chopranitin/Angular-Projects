@@ -1,0 +1,5 @@
+<form>
+    <input type="radio" checked value="All" name="employeesRdaio" (change)="sendRadioDataToParent('All')"><label  [innerHTML]="getAllEmployee(0)"></label>
+<input type="radio" value="Female" name="employeesRdaio" (change)="sendRadioDataToParent('Female')"><label  [innerHTML]="getAllEmployee(1)"></label>
+<input type="radio" value="Male" name="employeesRdaio" (change)="sendRadioDataToParent('Male')"><label  [innerHTML]="getAllEmployee(2)"></label>
+</form>

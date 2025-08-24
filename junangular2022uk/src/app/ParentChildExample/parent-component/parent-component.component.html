@@ -1,0 +1,9 @@
+<h4>Parent Component</h4>
+<p>
+    Data from Parent component =
+    <strong>{{childMessage}}</strong>
+</p>
+<hr>
+ 
+<app-child-component [parentMsg]="message" (childEvent)="SendMessageToParent($event)" >
+

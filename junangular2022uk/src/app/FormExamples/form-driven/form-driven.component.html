@@ -1,0 +1,39 @@
+<p>form-driven works!</p><div class="container mt-4">
+    <form #loginForm="ngForm" (submit)="loginProcess(loginForm)">
+   
+ 
+    <div class="row mt-4">
+        <div class="col-md-12">
+                <h4>Template Driven Form</h4>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-12">
+                <label for="">Username</label>
+                <input class="form-control" #usernameRef="ngModel" type="text" required minlength="4" name="username" ngModel autocomplete="off">
+       
+               <!-- Validation -->
+               <div *ngIf="usernameRef.errors && usernameRef.dirty">
+                      <span class="text-danger" *ngIf="usernameRef.errors?.['required']">
+                          username is required
+                      </span>
+                      <span class="text-danger" *ngIf="usernameRef.errors?.['minlength']">
+                          minimum 4 characters
+                    </span>
+               </div>
+ 
+         </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-12">
+                <label for="">Password</label>
+                <input class="form-control" type="password" name="password" ngModel >
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <button [disabled]="!loginForm.valid" type="submit" class="btn btn-sm btn-primary">Login</button>
+        </div>
+    </div>
+  </form>
+</div>

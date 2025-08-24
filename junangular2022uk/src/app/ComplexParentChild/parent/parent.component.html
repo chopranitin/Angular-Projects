@@ -1,0 +1,20 @@
+<app-child [allEmployee]="allEmployee" 
+[maleEmployee]="maleEmployee" 
+[femaleEmployee]="femaleEmployee" 
+(showonradioclick)="selectionOption = $event"></app-child>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Age</th>
+    </tr>
+     <ng-container *ngFor="let empdata of employees" >
+        <tr *ngIf="empdata.Gender==selectionOption || selectionOption=='All'" >
+            <td [innerHTML] = "empdata.id"></td>
+            <td [innerHTML] = "empdata.name"></td>
+            <td [innerHTML] = "empdata.Gender"></td>
+            <td [innerHTML] = "empdata.age"></td>
+        </tr>
+     </ng-container>
+</table>

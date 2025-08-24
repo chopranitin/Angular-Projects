@@ -1,0 +1,22 @@
+<p>Assignment 3</p>
+<table border="1">
+  <thead>
+      <tr>
+          <th>INDEX</th>
+          <th>ID</th>
+          <th>NAME</th>
+          <th>TYPE</th>
+          <th>AGE</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr *ngFor="let p of pets; let i = index;trackBy:trackByPetId">
+          <td [innerHTML]="i"></td>
+         <td [innerHTML]="p.id"></td>
+         <td [innerHTML]="p.name"></td>
+         <td [innerHTML]="p.type"></td>
+         <td [innerHTML]="p.age"></td>
+      </tr>
+  </tbody>
+</table>
+<button (click)="getRefresh()">Refresh</button>

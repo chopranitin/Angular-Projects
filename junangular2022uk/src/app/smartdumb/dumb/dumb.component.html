@@ -1,0 +1,18 @@
+<table border="1">
+    <thead>
+        <tr>            
+            <th>ID</th>
+            <th>NAME</th>
+            <th>TYPE</th>
+            <th>AGE</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let p of smartPets">           
+           <td [innerHTML]="p.id"></td>
+           <td [innerHTML]="p.name"></td>
+           <td [innerHTML]="p.type"></td>
+           <td [innerHTML]="p.age"></td>
+        </tr>
+    </tbody>
+  </table>

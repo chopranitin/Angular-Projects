@@ -1,0 +1,59 @@
+<div class="container mt-4">
+    <!-- <div class="row mt-4">
+        <div class="col-md-12">
+            <a class="btn btn-sm btn-success" [routerLink]="['/AddData']">Add Record</a>
+        </div>
+    </div> -->
+    <div *ngIf="!showFormField && !showEditForm" class="row mt-4">
+        <div class="col-md-12">
+             <table class="table table-bordered">
+                 <thead>
+                     <tr>
+                         <th>ID</th>
+                         <th>TITLE</th>
+                         <th>BODY</th>
+                         <th>Action(s)</th>
+                     
+                     </tr>
+                 </thead>
+                 <tbody>
+                     <tr *ngFor="let p of testData">
+                         <td>{{p.id}}</td>
+                         <td>{{p.title}}</td>
+                         <td>{{p.body}}</td>
+                         <td>
+                             <a [routerLink] = "['/posts/addpost',p.id]" class="btn btn-sm btn-warning">Edit</a>
+                             
+                                <a [routerLink] = "['/posts/details',p.id]" class="btn btn-sm btn-warning">Details</a>
+    
+                             <button (click)="DeleteRecord(p)" class="btn btn-sm btn-warning">Delete</button>
+                         </td>                        
+                     </tr>
+                 </tbody>
+             </table>
+        </div>
+    </div>
+     <!--ADD FORM -->
+     <!-- <div *ngIf="showFormField || showEditForm" class="row mt-4 mb-4">
+         <div class="col-md-12">
+               <h3 class="text-center text-primary">{{showEditForm?'UPDATE POST':'CREATE NEW POST'}}</h3>
+              <form [formGroup]="postForm">
+                  <label for="">Title</label>
+                  <input type="text" formControlName="title" class="form-control mt-2">
+ 
+                  <label for="">Body</label>
+                  <textarea formControlName="body" class="form-control mt-2" cols="30" rows="10"></textarea>
+                 
+                   <button *ngIf="!showEditForm" (click)="sendDataToApi()" class="btn btn-sm btn-primary mt-4">Send</button>
+                   <button *ngIf="showEditForm" (click)="updateData()" class="btn btn-sm btn-primary mt-4">Update</button>
+              </form>
+         </div>
+     </div> -->
+     <div class="row">
+        <div class="col-md-12">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+
+     
+</div>

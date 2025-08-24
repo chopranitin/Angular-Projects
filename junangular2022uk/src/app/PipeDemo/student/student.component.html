@@ -1,0 +1,35 @@
+<p>student works!</p>
+<div class="row">
+    <div class="col-md-12">
+        <input type="text" [(ngModel)]="searchText"
+               placeholder="search" class="form-control">
+    </div>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+             <table class="table table-bordered">
+                 <thead>
+                     <tr>
+                         <th>Rank</th>
+                         <th>ID</th>
+                         <th>NAME</th>
+                         <th>GENDER</th>
+                         <th>Date Of Birth</th>
+                         <th>SALARY</th>
+                     </tr>
+                 </thead>
+                 <tbody>
+                     <tr *ngFor="let std of students | searchpipe:searchText ; let i = index">
+                         <td>{{i + 1 | numberlogic}}</td>                     
+                         <td>{{std.id}}</td>
+                         <td>{{std.name | mypipes:std.gender}}</td>
+                         <td>{{std.gender}}</td>
+                         <td>{{dob | date:'MMMM dd ,yyyy' | uppercase}}</td>
+                         <td>{{std.salary | currency:'GBP'}}</td>
+                     </tr>
+                 </tbody>
+             </table>
+        </div>
+    </div>
+</div>
+

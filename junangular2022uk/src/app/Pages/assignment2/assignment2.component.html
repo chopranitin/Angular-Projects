@@ -1,0 +1,12 @@
+<p>Assignment 2</p>
+<table border="1">
+  <tr>
+      <th>FULLNAME</th>
+      <td>{{showFullName()}}</td>
+  </tr>
+  <tr *ngIf="!showDetails">
+    <th>SALARY </th>
+      <td>{{salary}}</td>
+  </tr>
+
+<button (click)="toggleText()" [innerHTML]="buttonText"></button>

@@ -1,0 +1,50 @@
+{
+  "posts": [
+    {
+      "id": 5,
+      "title": "a very new title",
+      "body": "this is your body"
+    },
+    {
+      "id": 6,
+      "title": "a new record",
+      "body": "for me"
+    },
+    {
+      "id": 7,
+      "title": "jjjjj",
+      "body": "kjkkkkj"
+    },
+    {
+      "id": 8,
+      "title": "a new one",
+      "body": "a new body"
+    },
+    {
+      "id": 9,
+      "title": "hey there u",
+      "body": "i dont know u"
+    }
+  ],
+  "users":[
+    {
+      "id":1,
+      "username":"Mike",
+      "password":"mike123",
+      "role":"ADMIN"
+    },
+    {
+     "id":1,
+     "username":"Peter",
+     "password":"peter123",
+     "role":"GUEST"
+   },
+   {
+     "id":1,
+     "username":"Rose",
+     "password":"rose123",
+     "role":"GUEST"
+   }
+ ]
+
+}
